@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-@import "tailwindcss";
 
 :root{--bg:#090b0a;--panel:#111512;--panel2:#151a16;--line:#252c26;--muted:#929b92;--text:#f4f7f1;--green:#c2f970;--green2:#a8e94d}
 *{box-sizing:border-box}
