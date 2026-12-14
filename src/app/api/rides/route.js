@@ -13,7 +13,7 @@ export async function GET() {
     if (session.role === "driver") {
       const driver = await User.findById(session.sub);
       rides = await Ride.find({ $or: [{ status: "requested", rideType: driver?.driverProfile?.vehicleType }, { selectedDriver: session.sub }] })
-        .populate("passenger", "name phone").populate("selectedDriver", "name phone driverProfile").sort({ createdAt: -1 }).limit(50);
+        .populate("passenger", "name phone").populate("selectedDriver", "name phone driverProfile").populate("offers.driver", "name phone driverProfile").sort({ createdAt: -1 }).limit(50);
     } else {
       rides = await Ride.find({ passenger: session.sub }).populate("selectedDriver", "name phone driverProfile").sort({ createdAt: -1 }).limit(50);
     }
